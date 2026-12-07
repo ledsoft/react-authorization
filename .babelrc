@@ -1,9 +1,33 @@
 {
+  "targets": ">= 0%",
   "plugins": [
-    "@babel/transform-runtime"
+    "@babel/plugin-transform-runtime"
   ],
   "presets": [
-    "@babel/preset-env",
-    "@babel/react"
-  ]
+    [
+      "@babel/preset-env",
+      {
+        "modules": "auto"
+      }
+    ],
+    [
+      "@babel/preset-react",
+      {
+        "runtime": "classic",
+        "development": false
+      }
+    ]
+  ],
+  "env": {
+    "commonjs": {
+      "presets": [
+        [
+          "@babel/preset-env",
+          {
+            "modules": "commonjs"
+          }
+        ]
+      ]
+    }
+  }
 }
